@@ -51,15 +51,37 @@ If everything is set up correctly, you'll see the FastMCP banner and the server 
 
 ![FastMCP server startup banner](assets/server-startup.png)
 
-## 🔍 Try it interactively
+## 🔍 Test with the MCP Inspector
 
-The fastest way to explore the prompts is the **MCP Inspector**:
+The fastest way to explore the prompts is the **MCP Inspector** — a web UI for poking at any MCP server. It requires [Node.js](https://nodejs.org/) (the Inspector is an npm package that FastMCP launches for you).
+
+**Step 1 — Launch the Inspector:**
 
 ```bash
-uv run fastmcp dev main.py
+uv run fastmcp dev inspector main.py
 ```
 
-This opens a web UI where you can list the prompts, fill in their arguments, and see the rendered messages.
+You'll see output like this, and your browser opens automatically:
+
+```
+🚀 MCP Inspector is up and running at:
+   http://localhost:6274/?MCP_PROXY_AUTH_TOKEN=<session-token>
+⚙️ Proxy server listening on localhost:6277
+```
+
+> If the browser doesn't open, copy the full URL (including the token) from the terminal.
+
+**Step 2 — Connect to the server.** The connection form is pre-filled (transport `STDIO`, command `fastmcp run main.py`). Just click **Connect** — the indicator turns green when the handshake succeeds.
+
+**Step 3 — List the prompts.** Open the **Prompts** tab and click **List Prompts**. You should see all three: `research_prompt`, `summarize_prompt`, and `code_review_prompt`, each with its description.
+
+**Step 4 — Render a prompt.** Click a prompt, fill in its arguments in the form (e.g. `topic = "quantum computing"` for `research_prompt`), and click **Get Prompt**. The right panel shows the exact messages the server returns.
+
+**Step 5 — See the interesting cases:**
+- On `summarize_prompt`, notice the `length` and `tone` fields only accept the `Literal` values from the type hints — that's the argument schema in action.
+- On `code_review_prompt`, paste any snippet as `code` and notice the result is **three messages** (`user` → `assistant` → `user`), not one — a pre-seeded conversation.
+
+When you're done, stop the Inspector with `Ctrl+C` in the terminal.
 
 ## 🖥️ Use it from Claude Desktop
 
