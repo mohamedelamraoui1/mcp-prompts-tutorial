@@ -1,7 +1,7 @@
 # 🧩 FastMCP Prompts Example
 
 [![Follow on X](https://img.shields.io/badge/-Follow%20%40mcoding__off-black?style=flat&logo=x)](https://x.com/mcoding_off)
-[![WhatsApp Channel](https://img.shields.io/badge/WhatsApp-Channel-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/212608105946)
+[![WhatsApp Channel](https://img.shields.io/badge/WhatsApp-Channel-25D366?style=flat&logo=whatsapp&logoColor=white)]([https://wa.me/212608105946](https://whatsapp.com/channel/0029Vb7WRtT11ulGgJPp4m3y))
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat)](LICENSE)
 
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
